@@ -1,0 +1,454 @@
+/*==========================================================
+    TIME RETURN
+    Arquivo.......: style.css
+    Autor.........: Kirigaia + ChatGPT
+    Descrição.....: Estilos principais da aplicação.
+==========================================================*/
+
+/*==========================================================
+    IMPORTAÇÃO DA FONTE DIGITAL
+==========================================================*/
+
+@font-face{
+
+    font-family: "Digital-7";
+
+    src: url("../fonts/digital-7.ttf") format("truetype");
+
+    font-weight: normal;
+
+    font-style: normal;
+
+}
+
+/*==========================================================
+    RESET
+==========================================================*/
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+/*==========================================================
+    VARIÁVEIS
+==========================================================*/
+
+:root{
+
+    --cor-fundo:#171717;
+
+    --cor-card:#232323;
+
+    --cor-card2:#111111;
+
+    --cor-azul:#0092d4;
+
+    --cor-azul-hover:#0078b0;
+
+    --cor-amarelo:#ffd400;
+
+    --cor-branco:#ffffff;
+
+    --cor-cinza:#9a9a9a;
+
+    --borda:#3a3a3a;
+
+}
+
+/*==========================================================
+    BODY
+==========================================================*/
+
+body{
+
+    background:var(--cor-fundo);
+
+    color:var(--cor-branco);
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:100vh;
+
+    padding:20px;
+
+}
+
+/*==========================================================
+    CONTAINER
+==========================================================*/
+
+.container{
+
+    width:100%;
+
+    max-width:480px;
+
+}
+
+/*==========================================================
+    CARD
+==========================================================*/
+
+.card{
+
+    background:var(--cor-card);
+
+    border-radius:18px;
+
+    padding:30px;
+
+    box-shadow:
+
+        0 15px 35px rgba(0,0,0,.45);
+
+}
+
+/*==========================================================
+    CABEÇALHO
+==========================================================*/
+
+header{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+header h1{
+
+    color:var(--cor-azul);
+
+    font-size:2rem;
+
+    letter-spacing:3px;
+
+    margin-bottom:10px;
+
+}
+
+header p{
+
+    color:var(--cor-cinza);
+
+    font-size:.95rem;
+
+}
+
+/*==========================================================
+    FORMULÁRIO
+==========================================================*/
+
+.formulario{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.grupo{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+label{
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+}
+
+input{
+
+    width:100%;
+
+    height:50px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2d2d2d;
+
+    color:white;
+
+    font-size:18px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+input:focus{
+
+    border:2px solid var(--cor-azul);
+
+}
+
+/*==========================================================
+    BOTÕES
+==========================================================*/
+
+.botoes{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    margin-top:10px;
+
+}
+
+button{
+
+    height:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:var(--cor-azul);
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:var(--cor-azul-hover);
+
+    transform:scale(1.02);
+
+}
+
+button:active{
+
+    transform:scale(.98);
+
+}
+
+/*==========================================================
+    PAINEL
+==========================================================*/
+
+.painel{
+
+    margin-top:35px;
+
+    text-align:center;
+
+}
+
+.tituloPainel{
+
+    display:block;
+
+    margin-bottom:20px;
+
+    color:var(--cor-branco);
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+}
+
+/*==========================================================
+    DISPLAY DIGITAL
+==========================================================*/
+
+.display{
+
+    position:relative;
+
+    background:#090909;
+
+    border:3px solid var(--borda);
+
+    border-radius:15px;
+
+    padding:25px;
+
+    overflow:hidden;
+
+    box-shadow:
+
+        inset 0 0 25px rgba(0,0,0,.9),
+
+        0 0 10px rgba(0,0,0,.5);
+
+}
+
+/* Reflexo superior */
+
+.display::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:45%;
+
+    background:linear-gradient(
+
+        rgba(255,255,255,.08),
+
+        transparent
+
+    );
+
+}
+
+/*==========================================================
+    MOSTRADOR
+==========================================================*/
+
+#retorno{
+
+    display:block;
+
+    font-family:"Digital-7", monospace;
+
+    font-size:90px;
+
+    color:var(--cor-amarelo);
+
+    letter-spacing:8px;
+
+    text-align:center;
+
+    text-shadow:
+
+        0 0 5px #ffd400,
+
+        0 0 10px #ffd400,
+
+        0 0 20px #ffd400,
+
+        0 0 35px rgba(255,212,0,.7);
+
+}
+
+/*==========================================================
+    CONTADOR
+==========================================================*/
+
+.contador{
+
+    margin-top:30px;
+
+    text-align:center;
+
+}
+
+.contador h2{
+
+    margin-bottom:12px;
+
+}
+
+#tempoRestante{
+
+    font-size:35px;
+
+    font-family:"Digital-7";
+
+    color:#6cff00;
+
+}
+
+.oculto{
+
+    display:none;
+
+}
+
+/*==========================================================
+    RODAPÉ
+==========================================================*/
+
+footer{
+
+    margin-top:35px;
+
+    text-align:center;
+
+    color:gray;
+
+    font-size:.85rem;
+
+}
+
+/*==========================================================
+    RESPONSIVIDADE
+==========================================================*/
+
+@media(max-width:480px){
+
+    .card{
+
+        padding:20px;
+
+    }
+
+    header h1{
+
+        font-size:1.6rem;
+
+    }
+
+    #retorno{
+
+        font-size:70px;
+
+        letter-spacing:5px;
+
+    }
+
+    #tempoRestante{
+
+        font-size:28px;
+
+    }
+
+}

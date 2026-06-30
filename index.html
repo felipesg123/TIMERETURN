@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <!-- ==========================================================
+        CONFIGURAÇÕES DA PÁGINA
+    =========================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="theme-color"
+        content="#171717">
+
+    <meta
+        name="description"
+        content="Calculadora inteligente para controle de intervalo de trabalho.">
+
+    <meta
+        name="author"
+        content="Kirigaia">
+
+    <meta
+        name="application-name"
+        content="Time Return">
+
+    <title>Time Return</title>
+
+    <!-- ==========================================================
+        PWA
+    =========================================================== -->
+
+    <link
+        rel="manifest"
+        href="manifest.json">
+
+    <!-- ==========================================================
+        ÍCONES
+    =========================================================== -->
+
+    <link
+        rel="icon"
+        href="assets/icons/favicon.png">
+
+    <link
+        rel="apple-touch-icon"
+        href="assets/icons/icon-192.png">
+
+    <!-- ==========================================================
+        CSS
+    =========================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="assets/css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================================================
+        CONTAINER PRINCIPAL
+    =========================================================== -->
+
+    <main class="container">
+
+        <section class="card">
+
+            <!-- ===============================================
+                CABEÇALHO
+            ================================================ -->
+
+            <header>
+
+                <h1>
+
+                    TIME RETURN
+
+                </h1>
+
+                <p>
+
+                    Calculadora Inteligente de Intervalo
+
+                </p>
+
+            </header>
+
+            <!-- ===============================================
+                FORMULÁRIO
+            ================================================ -->
+
+            <section class="formulario">
+
+                <!-- Horário -->
+
+                <div class="grupo">
+
+                    <label for="horaInicio">
+
+                        Horário de saída
+
+                    </label>
+
+                    <input
+                        type="time"
+                        id="horaInicio">
+
+                </div>
+
+                <!-- Horas -->
+
+                <div class="grupo">
+
+                    <label for="horas">
+
+                        Horas
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="horas"
+                        value="1"
+                        min="0">
+
+                </div>
+
+                <!-- Minutos -->
+
+                <div class="grupo">
+
+                    <label for="minutos">
+
+                        Minutos
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="minutos"
+                        value="30"
+                        min="0"
+                        max="59">
+
+                </div>
+
+                <!-- Botões -->
+
+                <div class="botoes">
+
+                    <button
+                        id="btnAgora"
+                        type="button">
+
+                        📍 Registrar saída agora
+
+                    </button>
+
+                    <button
+                        id="btnCalcular"
+                        type="button">
+
+                        Calcular retorno
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- ===============================================
+                PAINEL DIGITAL
+            ================================================ -->
+
+            <section class="painel">
+
+                <span class="tituloPainel">
+
+                    VOCÊ DEVE VOLTAR ÀS
+
+                </span>
+
+                <div class="display">
+
+                    <span id="retorno">
+
+                        --:--
+
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- ===============================================
+                CONTADOR (Versão 2)
+            ================================================ -->
+
+            <section
+                class="contador oculto"
+                id="contador">
+
+                <h2>
+
+                    Tempo restante
+
+                </h2>
+
+                <span id="tempoRestante">
+
+                    00:00:00
+
+                </span>
+
+            </section>
+
+            <!-- ===============================================
+                RODAPÉ
+            ================================================ -->
+
+            <footer>
+
+                <small>
+
+                    Time Return • Versão 1.0
+
+                </small>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================================
+        JAVASCRIPT PRINCIPAL
+    =========================================================== -->
+
+    <script src="assets/js/script.js"></script>
+
+    <!-- ==========================================================
+        REGISTRO DO SERVICE WORKER
+    =========================================================== -->
+
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker
+
+                    .register("./service-worker.js")
+
+                    .then(() => {
+
+                        console.log("✅ Service Worker registrado.");
+
+                    })
+
+                    .catch((erro) => {
+
+                        console.error("Erro ao registrar o Service Worker:", erro);
+
+                    });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
